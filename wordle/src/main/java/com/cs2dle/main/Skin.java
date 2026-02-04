@@ -3,6 +3,8 @@ package com.cs2dle.main;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Objects;
 
 
 @Entity
@@ -60,7 +62,67 @@ public class Skin {
 
     public String compare(Skin otherSkin) {
         StringBuilder result = new StringBuilder();
+        if(this.getRarity().equals(otherSkin.getRarity()))
+        {
+            result.append("Rarity: Green\n");
+        }
+        else
+        {
+            result.append("Rarity: Red\n");
+        }
 
+        if(this.getCollection().equals(otherSkin.getCollection()))
+        {
+            result.append("Collection: Green\n");
+        }
+        else
+        {
+            result.append("Collection: Red\n");
+        }
+
+        if(this.getWeaponType().equals(otherSkin.getWeaponType()))
+        {
+            if(this.getWeapon().equals(otherSkin.getWeapon()))
+            {
+                result.append("Weapon: Green\n");
+            }
+            else
+            {
+                result.append("Weapon: Yellow\n");
+            }
+        }
+        else
+        {
+            result.append("Weapon: Red\n");
+        }
+
+        if(!Collections.disjoint(this.getColors(), otherSkin.getColors()))
+        {
+            if(this.getColors().equals(otherSkin.getColors()))
+            {
+                result.append("Colors: Green\n");
+            }
+            else
+            {
+                result.append("Colors: Yellow\n");
+            }
+        }
+        else
+        {
+            result.append("Colors: Red\n");
+        }
         return result.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Skin skin = (Skin) o;
+        return Objects.equals(skinId, skin.skinId) && Objects.equals(skinName, skin.skinName) && Objects.equals(rarity, skin.rarity) && Objects.equals(collection, skin.collection) && Objects.equals(weapon, skin.weapon) && Objects.equals(weaponType, skin.weaponType) && Objects.equals(colors, skin.colors);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(skinId, skinName, rarity, collection, weapon, weaponType, colors);
     }
 }

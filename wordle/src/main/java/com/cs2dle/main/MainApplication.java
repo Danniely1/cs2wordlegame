@@ -63,8 +63,8 @@ public class MainApplication {
 				{
 					if (!skinGuess.equals(ans))
 					{
-						Map<String, String> result = getStringStringMap(skinGuess, ans);
-						logger.info(result.toString());
+						String result = skinGuess.compare(ans);
+						logger.info(result);
 						lives--;
 					} else
 					{
@@ -77,60 +77,5 @@ public class MainApplication {
 				}
 			}
 		};
-	}
-
-	private static @NonNull Map<String, String> getStringStringMap(Skin skinGuess, Skin ans) {
-		Map<String, String> result = new HashMap<>();
-
-		if(skinGuess.getRarity().equals(ans.getRarity()))
-		{
-			result.put("Rarity", "Green");
-		}
-		else
-		{
-			result.put("Rarity", "Red");
-		}
-
-		if(skinGuess.getCollection().equals(ans.getCollection()))
-		{
-			result.put("Collection", "Green");
-		}
-		else
-		{
-			result.put("Collection", "Red");
-		}
-
-		if(skinGuess.getWeaponType().equals(ans.getWeaponType()))
-		{
-			if(skinGuess.getWeapon().equals(ans.getWeapon()))
-			{
-				result.put("Weapon", "Green");
-			}
-			else
-			{
-				result.put("Weapon", "Yellow");
-			}
-		}
-		else
-		{
-			result.put("Weapon", "Red");
-		}
-
-		if(!Collections.disjoint(skinGuess.getColors(), ans.getColors()))
-		{
-			if(skinGuess.getColors().equals(ans.getColors()))
-			{
-				result.put("Colors", "Green");
-			}
-			else
-			{
-				result.put("Colors", "Yellow");
-			}
-		}
-		else
-		{
-			result.put("Colors", "Red");
-		}
-		return result;
 	}
 }
