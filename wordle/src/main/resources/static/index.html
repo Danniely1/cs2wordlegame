@@ -1,0 +1,54 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>CS2dle</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+            CS2dle
+        </a>
+    </div>
+</nav>
+    <div class="container mt-5">
+        <div class="col-auto input-group mb-3">
+            <label for="skinList" class="form-label"></label>
+<!--            onselect="getSkinList()"-->
+            <input class="form-control" list="skinlistOptions" id="skinList" placeholder="Start searching for skin...">
+            <datalist id="skinlistOptions"></datalist>
+            <button type="submit" class="btn btn-primary" onclick="makeGuess()">Guess</button>
+        </div>
+    </div>
+    <div class="container">
+        <p id="invalidSkinError" class="text-danger" hidden>Invalid Skin Name</p>
+    </div>
+    <div class="container">
+        <div class="container text-center" id="resultsTable">
+            <div class="row fw-bold fs-5">
+                <div class="col border border-2">
+                    Skin Name
+                </div>
+                <div class="col border border-2">
+                    Rarity
+                </div>
+                <div class="col border border-2">
+                    Collection
+                </div>
+                <div class="col border border-2">
+                    Weapon
+                </div>
+                <div class="col border border-2">
+                    Colors
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="index.js"></script>
+</html>

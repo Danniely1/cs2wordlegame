@@ -2,9 +2,7 @@ package com.cs2dle.main;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Objects;
+import java.util.*;
 
 
 @Entity
@@ -38,6 +36,10 @@ public class Skin {
         return String.format(
                 "Skin[id=%d, skinName='%s', rarity='%s', collection='%s', weapon='%s', weaponType='%s', colors='%s']",
                 skinId, skinName, rarity, collection, weapon, weaponType, colors.toString());
+    }
+
+    public String getSkinName() {
+        return skinName;
     }
 
     public String getRarity() {
@@ -112,6 +114,60 @@ public class Skin {
             result.append("Colors: Red\n");
         }
         return result.toString();
+    }
+    public HashMap<String, String> compareSet(Skin otherSkin) {
+        HashMap<String, String> result = new HashMap<String, String>();
+
+        if(this.getRarity().equals(otherSkin.getRarity()))
+        {
+            result.put("Rarity", "Green");
+        }
+        else
+        {
+            result.put("Rarity", "Red");
+        }
+
+        if(this.getCollection().equals(otherSkin.getCollection()))
+        {
+            result.put("Collection", "Green");
+        }
+        else
+        {
+            result.put("Collection", "Red");
+        }
+
+        if(this.getWeaponType().equals(otherSkin.getWeaponType()))
+        {
+            if(this.getWeapon().equals(otherSkin.getWeapon()))
+            {
+                result.put("Weapon", "Green");
+            }
+            else
+            {
+                result.put("Weapon", "Yellow");
+            }
+        }
+        else
+        {
+            result.put("Weapon", "Red");
+        }
+
+        if(!Collections.disjoint(this.getColors(), otherSkin.getColors()))
+        {
+            if(this.getColors().equals(otherSkin.getColors()))
+            {
+                result.put("Colors", "Green");
+            }
+            else
+            {
+                result.put("Colors", "Yellow");
+            }
+        }
+        else
+        {
+            result.put("Colors", "Red");
+        }
+        return result;
     }
 
     @Override
